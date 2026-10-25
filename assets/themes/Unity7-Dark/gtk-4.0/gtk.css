@@ -1,0 +1,3 @@
+/* Non-libadwaita GTK 4 apps and Mutter's X11 window frames: GTK's dark default.
+   The 16.04 title bar and buttons for all GTK 4 windows live in ~/.config/gtk-4.0/gtk.css. */
+@import url("resource:///org/gtk/libgtk/theme/Default/Default-dark.css");

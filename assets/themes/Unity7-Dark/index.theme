@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=Unity7-Dark
+Comment=Ubuntu 16.04 Ambiance title bars, window buttons, menus and accent over GTK's dark theme (unity7-look)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=Unity7-Dark
+IconTheme=Unity7
+CursorTheme=DMZ-White
+ButtonLayout=close,minimize,maximize:

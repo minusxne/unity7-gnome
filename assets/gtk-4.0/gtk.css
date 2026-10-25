@@ -1,0 +1,106 @@
+/* unity7-look: Ubuntu 16.04 title bars and window buttons for GTK 4 / libadwaita apps
+ * (and Mutter's frames for X11 apps). Installed by unity7-look; removed by its undo.sh.
+ * Colours: Ambiance 16.04 apps/unity.css UnityDecoration rules. Buttons: Ambiance's
+ * "unity" folder SVGs. Accent: Ambiance selected_bg_color #f07746.
+ */
+@define-color accent_bg_color #f07746;
+@define-color accent_fg_color #ffffff;
+
+:root {
+    --accent-bg-color: #f07746;
+    --accent-fg-color: #ffffff;
+    --headerbar-bg-color: #3f3d39;           /* shade(#3c3b37, 1.04) */
+    --headerbar-fg-color: #dfdbd2;
+    --headerbar-backdrop-color: #3c3b37;
+    --window-radius: 6px;                    /* UnityDecoration.top: border-radius 6px */
+}
+
+/* Title bar gradient: shade(#3c3b37, 1.5) -> shade(#3c3b37, 1.04), 1px inner highlight */
+headerbar:not(.flat),
+toolbarview > .top-bar,
+window.ssd-frame headerbar {
+    background-image: linear-gradient(to bottom, #5c5a51, #3f3d39);
+    box-shadow: inset 0 1px #626056, inset 0 -1px rgba(0, 0, 0, 0.35);
+    color: #dfdbd2;
+}
+
+headerbar:not(.flat):backdrop,
+toolbarview > .top-bar:backdrop,
+window.ssd-frame headerbar:backdrop {
+    background-image: linear-gradient(to bottom, #41403d, #3c3b37);
+    box-shadow: inset 0 1px #474642, inset 0 -1px rgba(0, 0, 0, 0.35);
+    color: #807d78;
+}
+
+headerbar .title,
+windowtitle .title {
+    color: #dfdbd2;
+    text-shadow: 1px 0 #333, -1px 0 #333, 0 1px #333, 0 -1px #333;
+}
+
+headerbar:backdrop .title,
+windowtitle:backdrop .title {
+    color: #807d78;
+}
+
+/* Window buttons: Ubuntu 16.04 round buttons */
+windowcontrols {
+    border-spacing: 0;
+}
+
+windowcontrols > button,
+windowcontrols > button:hover,
+windowcontrols > button:active,
+headerbar.default-decoration windowcontrols > button {
+    min-width: 19px;
+    min-height: 19px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 19px 19px;
+}
+
+windowcontrols > button > image,
+windowcontrols > button:hover > image,
+windowcontrols > button:active > image,
+headerbar.default-decoration windowcontrols > button > image {
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    color: transparent;     /* the 16.04 images already contain the glyph */
+    -gtk-icon-shadow: none;
+}
+
+windowcontrols > button.close                       { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/close_focused_normal.svg"); }
+windowcontrols > button.close:hover                 { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/close_focused_prelight.svg"); }
+windowcontrols > button.close:active                { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/close_focused_pressed.svg"); }
+windowcontrols > button.close:backdrop              { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/close_unfocused.svg"); }
+windowcontrols > button.close:backdrop:hover        { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/close_unfocused_prelight.svg"); }
+windowcontrols > button.close:backdrop:active       { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/close_unfocused_pressed.svg"); }
+
+windowcontrols > button.minimize                    { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/minimize_focused_normal.svg"); }
+windowcontrols > button.minimize:hover              { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/minimize_focused_prelight.svg"); }
+windowcontrols > button.minimize:active             { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/minimize_focused_pressed.svg"); }
+windowcontrols > button.minimize:backdrop           { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/minimize_unfocused.svg"); }
+windowcontrols > button.minimize:backdrop:hover     { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/minimize_unfocused_prelight.svg"); }
+windowcontrols > button.minimize:backdrop:active    { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/minimize_unfocused_pressed.svg"); }
+
+windowcontrols > button.maximize                    { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/maximize_focused_normal.svg"); }
+windowcontrols > button.maximize:hover              { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/maximize_focused_prelight.svg"); }
+windowcontrols > button.maximize:active             { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/maximize_focused_pressed.svg"); }
+windowcontrols > button.maximize:backdrop           { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/maximize_unfocused.svg"); }
+windowcontrols > button.maximize:backdrop:hover     { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/maximize_unfocused_prelight.svg"); }
+windowcontrols > button.maximize:backdrop:active    { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/maximize_unfocused_pressed.svg"); }
+
+window.maximized windowcontrols > button.maximize                 { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/unmaximize_focused_normal.svg"); }
+window.maximized windowcontrols > button.maximize:hover           { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/unmaximize_focused_prelight.svg"); }
+window.maximized windowcontrols > button.maximize:active          { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/unmaximize_focused_pressed.svg"); }
+window.maximized windowcontrols > button.maximize:backdrop        { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/unmaximize_unfocused.svg"); }
+window.maximized windowcontrols > button.maximize:backdrop:hover  { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/unmaximize_unfocused_prelight.svg"); }
+window.maximized windowcontrols > button.maximize:backdrop:active { background-image: url("file://@THEME_DIR@/gtk-3.0/assets/unmaximize_unfocused_pressed.svg"); }

@@ -1,0 +1,3 @@
+/* Unity7-Dark is already dark. Apps that ask for the dark variant (libhandy apps such as
+   GNOME Terminal) would otherwise fall back to Adwaita-dark, so they get the same theme. */
+@import url("gtk.css");

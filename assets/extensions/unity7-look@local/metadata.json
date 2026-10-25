@@ -1,0 +1,7 @@
+{
+  "uuid": "unity7-look@local",
+  "name": "Unity 7 Look",
+  "description": "Ubuntu 16.04 Unity 7 top panel and launcher look for GNOME Shell 48 with Dash to Dock. Draws Unity's original launcher tiles, pips and arrows on Dash to Dock's icons, and gives the top bar Unity's window title, clock, keyboard, Bluetooth and session icons. Installed by unity7-look; remove with ~/.local/share/unity7-look/undo.sh.",
+  "shell-version": ["48"],
+  "version": 1
+}

@@ -1,0 +1,2 @@
+# GTK 2 apps: GNOME dark theme (Ambiance GTK 2 is light-only)
+include "/usr/share/themes/Adwaita-dark/gtk-2.0/gtkrc"

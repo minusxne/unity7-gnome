@@ -1,0 +1,46 @@
+# Settings applied by install.sh: dconf path <TAB> value (GVariant text, as `dconf write` takes it).
+# The value each key had before is saved, and uninstall.sh puts it back.
+# Never add color-scheme here: install.sh only ever turns dark mode on, and nothing turns it off.
+
+# Theme, icons, cursor
+/org/gnome/desktop/interface/gtk-theme	'Unity7-Dark'
+/org/gnome/desktop/interface/icon-theme	'Unity7'
+/org/gnome/desktop/interface/cursor-theme	'DMZ-White'
+/org/gnome/desktop/interface/accent-color	'orange'
+
+# Unity's clock: 12-hour, time only
+/org/gnome/desktop/interface/clock-format	'12h'
+/org/gnome/desktop/interface/clock-show-date	false
+/org/gnome/desktop/interface/clock-show-weekday	false
+
+# Window buttons on the left, like Ubuntu
+/org/gnome/desktop/wm/preferences/button-layout	'close,minimize,maximize:'
+
+# Dash to Dock as the Unity launcher: full-height on the left, always shown.
+# Never turn on unity-backlit-items together with apply-glossy-effect: Dash to Dock 100 crashes.
+/org/gnome/shell/extensions/dash-to-dock/apply-custom-theme	false
+/org/gnome/shell/extensions/dash-to-dock/apply-glossy-effect	false
+/org/gnome/shell/extensions/dash-to-dock/unity-backlit-items	false
+/org/gnome/shell/extensions/dash-to-dock/background-color	'#420635'
+/org/gnome/shell/extensions/dash-to-dock/background-opacity	0.66669999999999996
+/org/gnome/shell/extensions/dash-to-dock/custom-background-color	true
+/org/gnome/shell/extensions/dash-to-dock/custom-theme-customize-running-dots	true
+/org/gnome/shell/extensions/dash-to-dock/custom-theme-running-dots-border-width	0
+/org/gnome/shell/extensions/dash-to-dock/custom-theme-running-dots-color	'#E95420'
+/org/gnome/shell/extensions/dash-to-dock/custom-theme-shrink	false
+/org/gnome/shell/extensions/dash-to-dock/dash-max-icon-size	48
+/org/gnome/shell/extensions/dash-to-dock/disable-overview-on-startup	true
+/org/gnome/shell/extensions/dash-to-dock/dock-fixed	true
+/org/gnome/shell/extensions/dash-to-dock/dock-position	'LEFT'
+/org/gnome/shell/extensions/dash-to-dock/extend-height	true
+/org/gnome/shell/extensions/dash-to-dock/hot-keys	false
+/org/gnome/shell/extensions/dash-to-dock/icon-size-fixed	true
+/org/gnome/shell/extensions/dash-to-dock/multi-monitor	true
+/org/gnome/shell/extensions/dash-to-dock/running-indicator-style	'DEFAULT'
+/org/gnome/shell/extensions/dash-to-dock/show-apps-at-top	true
+/org/gnome/shell/extensions/dash-to-dock/show-mounts	true
+/org/gnome/shell/extensions/dash-to-dock/show-trash	true
+/org/gnome/shell/extensions/dash-to-dock/transparency-mode	'FIXED'
+
+# Let user extensions run (some distros ship with them switched off)
+/org/gnome/shell/disable-user-extensions	false

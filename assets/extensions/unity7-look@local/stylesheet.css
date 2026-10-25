@@ -1,0 +1,311 @@
+/* Unity 7 Look - GNOME Shell 48
+ *
+ * Values come from Ubuntu 16.04: Ambiance gtk-3.0 apps/unity.css, apps/gnome-panel.css and
+ * gtk-widgets.css (the GTK theme Unity drew its panel and menus with), and Unity 7.4.5's
+ * panel/ and launcher/ sources. shade() results were computed with GTK's own code.
+ */
+
+/* ===================================================================== Top panel */
+
+/* PanelStyle.cpp: 24px, background = gtk_render_background/frame of Ambiance's
+   UnityPanelWidget rule (rendered once with GTK into assets/panel-bg.png) */
+#panel.unity7-panel,
+#panel.unity7-panel:overview,
+#panel.unity7-panel.unlock-screen,
+#panel.unity7-panel.login-screen {
+    height: 24px;
+    background-color: #3f3e3a;
+    background-image: url("assets/panel-bg.png");
+    background-position: 0px 0px;
+    font-family: Ubuntu;
+    font-size: 11pt;
+    font-weight: normal;
+    color: #dfdbd2;
+    transition-duration: 0ms;
+}
+
+#panel.unity7-panel .panel-button,
+#panel.unity7-panel .panel-button:hover,
+#panel.unity7-panel .panel-button:focus,
+#panel.unity7-panel .panel-button.clock-display,
+#panel.unity7-panel .panel-button.clock-display:hover {
+    -natural-hpadding: 0px;
+    -minimum-hpadding: 0px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    background-color: transparent;
+    box-shadow: none;
+    color: #dfdbd2;
+    font-weight: normal;
+    transition-duration: 0ms;
+}
+
+/* An open menu: Ambiance ".menubar.menuitem:hover" + ".unity-panel.menubar.menuitem:hover" */
+#panel.unity7-panel .panel-button:active,
+#panel.unity7-panel .panel-button:checked,
+#panel.unity7-panel .panel-button:active:hover,
+#panel.unity7-panel .panel-button:checked:hover,
+#panel.unity7-panel .panel-button.clock-display:active,
+#panel.unity7-panel .panel-button.clock-display:checked {
+    background: none;
+    background-gradient-direction: vertical;
+    background-gradient-start: #5c5a51;
+    background-gradient-end: #43423d;
+    border: 1px solid #2e2e2c;
+    border-bottom-width: 0;
+    border-radius: 4px 4px 0 0;
+    box-shadow: inset 0 1px 1px 0 #706c5f;
+    color: #f1efeb;
+}
+
+/* Privacy indicators keep GNOME's colours: screen sharing and recording must stay obvious */
+#panel.unity7-panel .panel-button.screen-sharing-indicator,
+#panel.unity7-panel .panel-button.screen-sharing-indicator:hover,
+#panel.unity7-panel .panel-button.screen-sharing-indicator:active,
+#panel.unity7-panel .panel-button.screen-sharing-indicator:checked {
+    -natural-hpadding: 6px;
+    -minimum-hpadding: 4px;
+    margin: 2px 2px;
+    border: none;
+    border-radius: 999px;
+    color: #fafafb;
+    background: none;
+    box-shadow: inset 0 0 0 100px #ff7800;
+}
+
+#panel.unity7-panel .panel-button.screen-recording-indicator,
+#panel.unity7-panel .panel-button.screen-recording-indicator:hover,
+#panel.unity7-panel .panel-button.screen-recording-indicator:active,
+#panel.unity7-panel .panel-button.screen-recording-indicator:checked {
+    -natural-hpadding: 6px;
+    -minimum-hpadding: 4px;
+    margin: 2px 2px;
+    border: none;
+    border-radius: 999px;
+    color: #fafafb;
+    background: none;
+    box-shadow: inset 0 0 0 100px #c01c28;
+}
+
+/* PanelIndicatorEntryView: 22px icons with 5px padding on each side, no spacing */
+#panel.unity7-panel .panel-button .panel-status-indicators-box,
+#panel.unity7-panel .panel-button .panel-status-menu-box {
+    spacing: 0;
+}
+
+#panel.unity7-panel .panel-button .system-status-icon,
+#panel.unity7-panel .panel-button .panel-status-indicators-box > .system-status-icon,
+#panel.unity7-panel .panel-button .panel-status-menu-box > .system-status-icon {
+    icon-size: 22px;
+    padding: 0 5px;
+    margin: 0;
+}
+
+#panel.unity7-panel .panel-button .unity7-panel-icon,
+#panel.unity7-panel .panel-button .panel-status-indicators-box > .unity7-panel-icon,
+#panel.unity7-panel .panel-button .panel-status-menu-box > .unity7-panel-icon {
+    -st-icon-style: regular;
+    icon-shadow: 0 -1px #292927;   /* ".unity-panel.menuitem { icon-shadow: 0 -1px shade(@dark_bg_color, 0.7) }" */
+}
+
+/* Text: Ambiance ".unity-panel" colour and its four 1px #333 shadows (see unityText.js) */
+#panel.unity7-panel .unity7-text {
+    color: #dfdbd2;
+}
+
+#panel.unity7-panel .unity7-text-shadow {
+    color: #333333;
+}
+
+#panel.unity7-panel .panel-button:active .unity7-text,
+#panel.unity7-panel .panel-button:checked .unity7-text {
+    color: #f1efeb;
+}
+
+/* open menu: a single "0 -1px shade(@dark_bg_color, 0.7)" shadow */
+#panel.unity7-panel .panel-button:active .unity7-text-shadow,
+#panel.unity7-panel .panel-button:checked .unity7-text-shadow {
+    color: transparent;
+}
+
+#panel.unity7-panel .panel-button:active .unity7-text-shadow-up,
+#panel.unity7-panel .panel-button:checked .unity7-text-shadow-up {
+    color: #292927;
+}
+
+/* Window title: titlebar-font "Ubuntu Bold 11" */
+#panel.unity7-panel .unity7-title {
+    font-family: Ubuntu;
+    font-weight: bold;
+    font-size: 11pt;
+}
+
+/* Clock: "Ubuntu 11", 5px padding each side */
+#panel.unity7-panel .panel-button.clock-display .clock-display-box {
+    spacing: 0;
+    padding: 0 5px;
+}
+
+#panel.unity7-panel .unity7-clock {
+    font-family: Ubuntu;
+    font-weight: normal;
+    font-size: 11pt;
+}
+
+/* Unity had no unread-notification dot next to the clock */
+#panel.unity7-panel .panel-button.clock-display .messages-indicator {
+    icon-size: 0;
+    width: 0;
+    height: 0;
+    margin: 0;
+    padding: 0;
+}
+
+/* ========================================== Panel menus: Ambiance 16.04 ".menu" */
+
+.panel-menu .popup-menu-content,
+.popup-menu.panel-menu .popup-menu-content {
+    background-color: #41403b;
+    border: 1px solid #3a3935;
+    border-left-color: #302f2c;
+    border-right-color: #302f2c;
+    border-radius: 0;
+    box-shadow: inset 0 0 0 1px #474640;
+    color: #dfdbd2;
+}
+
+.panel-menu .popup-menu-content.quick-settings {
+    border-radius: 0;
+}
+
+.panel-menu.popup-menu-boxpointer,
+.panel-menu .popup-menu-boxpointer {
+    -arrow-rise: 0px;
+}
+
+.panel-menu .popup-menu,
+.popup-menu.panel-menu {
+    color: #dfdbd2;
+    font-family: Ubuntu;
+}
+
+.panel-menu .popup-menu-item {
+    color: #dfdbd2;
+    border-radius: 0;
+}
+
+.panel-menu .popup-menu-item:hover,
+.panel-menu .popup-menu-item:focus,
+.panel-menu .popup-menu-item:selected {
+    background-color: #f07746;
+    background-gradient-direction: vertical;
+    background-gradient-start: #fa895b;
+    background-gradient-end: #e46633;
+    border: 1px solid #ad512c;
+    box-shadow: inset 0 1px #fe946a;
+    border-radius: 0;
+    color: #ffffff;
+}
+
+.panel-menu .popup-menu-item:insensitive {
+    color: #8e8b84;
+}
+
+.panel-menu .popup-separator-menu-item .popup-separator-menu-item-separator {
+    background-color: #302f2c;
+}
+
+/* ========================================================= Launcher (Dash to Dock)
+ * Launcher.cpp: 65px wide (54px tiles around 48px icons), first tile 5px below the
+ * panel, 5px between tiles. Each item is 8 + 48 + 3 = 59px tall and 8 + 48 + 9 = 65px wide,
+ * so the tile (icon +/- 3px) sits at x = 5..59 and the gap above each tile is 5px. */
+
+#dashtodockContainer.unity7-launcher #dash.unity7-dash .dash-background {
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer #dashtodockDashScrollview,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer #dashtodockDashScrollview:first-child,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer #dashtodockDashScrollview:last-child {
+    padding: 0;
+    margin: 0;
+}
+
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item:first-child,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item:last-child {
+    margin: 0;
+    padding: 0;
+}
+
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .show-apps,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile:first-child,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile:last-child,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .show-apps:first-child,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .show-apps:last-child,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer > :first-child .show-apps,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer > :last-child .show-apps {
+    padding: 8px 9px 3px 8px;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+
+/* Unity keeps the Trash 5px above the bottom edge */
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-trash .overview-tile,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-trash .overview-tile:last-child {
+    padding-bottom: 5px;
+}
+
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile:hover .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile:focus .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile:active .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile:checked .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile.focused .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .overview-tile.running .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .app-well-app.focused .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .show-apps .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .show-apps:hover .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .show-apps:focus .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .show-apps:active .overview-icon,
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-item-container.unity7-item .show-apps:checked .overview-icon {
+    padding: 0;
+    margin: 0;
+    spacing: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    transition-duration: 0ms;
+}
+
+/* Unity draws pips and arrows instead of GNOME's running dot */
+#dashtodockContainer.unity7-launcher #dash.unity7-dash .app-grid-running-dot {
+    width: 0;
+    height: 0;
+    margin: 0;
+    background-color: transparent;
+    box-shadow: none;
+}
+
+/* Unity's launcher has no separators */
+#dashtodockContainer.unity7-launcher.left #dash.unity7-dash #dashtodockDashContainer .dash-separator {
+    height: 0;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+}

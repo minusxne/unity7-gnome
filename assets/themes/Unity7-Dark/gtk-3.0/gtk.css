@@ -1,0 +1,231 @@
+/* Unity7-Dark (GTK 3)
+ *
+ * Dark window contents from GTK's own Adwaita-dark, with the parts of Ubuntu 16.04's
+ * Ambiance that were dark in 16.04 laid on top:
+ *   - title bars: Ambiance 16.04 apps/unity.css "UnityDecoration.top" rules
+ *   - window buttons: the 16.04 round button images (the SVGs in Ambiance's "unity" folder)
+ *   - menus, menu item highlight and tooltips: Ambiance 16.04 gtk-widgets.css
+ *   - accent colour #f07746 (Ambiance selected_bg_color), see accent.css
+ */
+@import url("resource:///org/gtk/libgtk/theme/Adwaita/gtk-contained-dark.css");
+@import url("accent.css");
+
+/* Ambiance 16.04 colours (gtk-3.0/gtk-main.css) */
+@define-color unity7_dark_bg_color #3c3b37;
+@define-color unity7_dark_fg_color #dfdbd2;
+@define-color unity7_selected_bg_color #f07746;
+@define-color unity7_selected_fg_color #ffffff;
+@define-color unity7_tooltip_bg_color #000000;
+@define-color unity7_tooltip_fg_color #ffffff;
+@define-color theme_selected_bg_color #f07746;
+@define-color theme_selected_fg_color #ffffff;
+@define-color link_color #f07746;
+
+/* ---- Title bars: UnityDecoration.top (16.04) ---- */
+headerbar.titlebar,
+.titlebar:not(headerbar),
+window.csd > .titlebar:not(headerbar) {
+    border: 1px solid rgba(0, 3, 5, 0.03);
+    border-bottom-width: 0;
+    border-radius: 6px 6px 0 0;
+    box-shadow: inset 0 1px shade(@unity7_dark_bg_color, 1.6);
+    background-color: @unity7_dark_bg_color;
+    background-image: linear-gradient(to bottom,
+                                      shade(@unity7_dark_bg_color, 1.5),
+                                      shade(@unity7_dark_bg_color, 1.04));
+    color: @unity7_dark_fg_color;
+    text-shadow: 1px 0 #333, -1px 0 #333, 0 1px #333, 0 -1px #333;
+}
+
+headerbar.titlebar:backdrop,
+.titlebar:not(headerbar):backdrop,
+window.csd > .titlebar:not(headerbar):backdrop {
+    border-color: rgba(14, 13, 0, 0.03);
+    box-shadow: inset 0 1px #474642;
+    background-color: @unity7_dark_bg_color;
+    background-image: linear-gradient(to bottom,
+                                      shade(#474642, 0.92),
+                                      @unity7_dark_bg_color);
+    color: #807d78;
+}
+
+.maximized headerbar.titlebar,
+.maximized .titlebar:not(headerbar),
+.tiled headerbar.titlebar,
+.tiled .titlebar:not(headerbar),
+.fullscreen headerbar.titlebar {
+    border-radius: 0;
+}
+
+headerbar.default-decoration {
+    min-height: 26px;   /* -UnityDecoration-extents: 28px top, minus the 1px border and 1px padding */
+    padding: 1px 6px 0 6px;
+}
+
+headerbar.titlebar .title,
+.titlebar:not(headerbar) .title {
+    font-weight: bold;
+    color: @unity7_dark_fg_color;
+    text-shadow: 1px 0 #333, -1px 0 #333, 0 1px #333, 0 -1px #333;
+}
+
+headerbar.titlebar:backdrop .title,
+.titlebar:not(headerbar):backdrop .title {
+    color: #807d78;
+}
+
+headerbar.titlebar .subtitle {
+    color: shade(@unity7_dark_fg_color, 0.8);
+}
+
+headerbar.titlebar separator.titlebutton {
+    opacity: 0;
+}
+
+/* ---- Window buttons: Ubuntu 16.04 round buttons (the SVGs in Ambiance's "unity" folder) ---- */
+.titlebar button.titlebutton:not(.appmenu) {
+    min-width: 19px;
+    min-height: 19px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    outline-color: transparent;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 19px 19px;
+    color: transparent;              /* hide GTK's own symbolic glyph, the image has it */
+    -gtk-icon-shadow: none;
+    text-shadow: none;
+}
+
+.titlebar button.titlebutton.close                    { background-image: url("assets/close_focused_normal.svg"); }
+.titlebar button.titlebutton.close:hover              { background-image: url("assets/close_focused_prelight.svg"); }
+.titlebar button.titlebutton.close:active             { background-image: url("assets/close_focused_pressed.svg"); }
+.titlebar button.titlebutton.close:backdrop           { background-image: url("assets/close_unfocused.svg"); }
+.titlebar button.titlebutton.close:backdrop:hover     { background-image: url("assets/close_unfocused_prelight.svg"); }
+.titlebar button.titlebutton.close:backdrop:active    { background-image: url("assets/close_unfocused_pressed.svg"); }
+
+.titlebar button.titlebutton.minimize                 { background-image: url("assets/minimize_focused_normal.svg"); }
+.titlebar button.titlebutton.minimize:hover           { background-image: url("assets/minimize_focused_prelight.svg"); }
+.titlebar button.titlebutton.minimize:active          { background-image: url("assets/minimize_focused_pressed.svg"); }
+.titlebar button.titlebutton.minimize:backdrop        { background-image: url("assets/minimize_unfocused.svg"); }
+.titlebar button.titlebutton.minimize:backdrop:hover  { background-image: url("assets/minimize_unfocused_prelight.svg"); }
+.titlebar button.titlebutton.minimize:backdrop:active { background-image: url("assets/minimize_unfocused_pressed.svg"); }
+
+.titlebar button.titlebutton.maximize                 { background-image: url("assets/maximize_focused_normal.svg"); }
+.titlebar button.titlebutton.maximize:hover           { background-image: url("assets/maximize_focused_prelight.svg"); }
+.titlebar button.titlebutton.maximize:active          { background-image: url("assets/maximize_focused_pressed.svg"); }
+.titlebar button.titlebutton.maximize:backdrop        { background-image: url("assets/maximize_unfocused.svg"); }
+.titlebar button.titlebutton.maximize:backdrop:hover  { background-image: url("assets/maximize_unfocused_prelight.svg"); }
+.titlebar button.titlebutton.maximize:backdrop:active { background-image: url("assets/maximize_unfocused_pressed.svg"); }
+
+.maximized .titlebar button.titlebutton.maximize                 { background-image: url("assets/unmaximize_focused_normal.svg"); }
+.maximized .titlebar button.titlebutton.maximize:hover           { background-image: url("assets/unmaximize_focused_prelight.svg"); }
+.maximized .titlebar button.titlebutton.maximize:active          { background-image: url("assets/unmaximize_focused_pressed.svg"); }
+.maximized .titlebar button.titlebutton.maximize:backdrop        { background-image: url("assets/unmaximize_unfocused.svg"); }
+.maximized .titlebar button.titlebutton.maximize:backdrop:hover  { background-image: url("assets/unmaximize_unfocused_prelight.svg"); }
+.maximized .titlebar button.titlebutton.maximize:backdrop:active { background-image: url("assets/unmaximize_unfocused_pressed.svg"); }
+
+/* ---- Window shadow: UnityDecoration active/inactive shadow (16.04) ---- */
+window.csd decoration {
+    border-radius: 6px 6px 0 0;
+    box-shadow: 1px 5px 30px 0 rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(0, 0, 0, 0.23);
+}
+window.csd decoration:backdrop {
+    box-shadow: 1px 5px 25px 0 rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+window.csd.maximized decoration,
+window.csd.tiled decoration,
+window.csd.fullscreen decoration {
+    border-radius: 0;
+}
+
+/* ---- Menus: Ambiance 16.04 ".menu" and ".menuitem:hover" ---- */
+menu,
+.menu,
+.context-menu {
+    background-image: none;
+    background-color: shade(@unity7_dark_bg_color, 1.08);
+    border-style: solid;
+    border-width: 1px;
+    border-top-color: shade(@unity7_dark_bg_color, 0.96);
+    border-bottom-color: shade(@unity7_dark_bg_color, 0.96);
+    border-left-color: shade(@unity7_dark_bg_color, 0.8);
+    border-right-color: shade(@unity7_dark_bg_color, 0.8);
+    box-shadow: inset 0 1px shade(@unity7_dark_bg_color, 1.18),
+                inset 0 -1px shade(@unity7_dark_bg_color, 1.18),
+                inset -1px 0 shade(@unity7_dark_bg_color, 1.16),
+                inset 1px 0 shade(@unity7_dark_bg_color, 1.18);
+    padding: 0;
+    color: @unity7_dark_fg_color;
+}
+
+menu menuitem,
+.menu menuitem {
+    padding: 3px 5px 3px 5px;
+    color: @unity7_dark_fg_color;
+    text-shadow: none;
+    border: 1px solid transparent;
+}
+
+menu menuitem:hover,
+.menu menuitem:hover,
+menubar > menuitem:hover {
+    border-radius: 0;
+    background-color: @unity7_selected_bg_color;
+    background-image: linear-gradient(to bottom,
+                                      shade(@unity7_selected_bg_color, 1.1),
+                                      shade(@unity7_selected_bg_color, 0.9));
+    border: 1px solid shade(@unity7_selected_bg_color, 0.7);
+    box-shadow: inset 1px 0 shade(@unity7_selected_bg_color, 1.02),
+                inset -1px 0 shade(@unity7_selected_bg_color, 1.02),
+                inset 0 1px shade(@unity7_selected_bg_color, 1.16),
+                inset 0 -1px shade(@unity7_selected_bg_color, 0.96);
+    color: @unity7_selected_fg_color;
+    text-shadow: 0 -1px shade(@unity7_selected_bg_color, 0.7);
+}
+
+menu menuitem:hover label,
+menu menuitem:hover accelerator,
+menu menuitem:hover arrow {
+    color: @unity7_selected_fg_color;
+}
+
+menu menuitem:disabled,
+menu menuitem:disabled label {
+    color: mix(@unity7_dark_fg_color, @unity7_dark_bg_color, 0.5);
+    text-shadow: 0 -1px shade(@unity7_dark_bg_color, 0.6);
+}
+
+menu menuitem accelerator {
+    color: alpha(@unity7_dark_fg_color, 0.55);
+}
+
+menu separator,
+.menu separator {
+    margin: 3px 0;
+    min-height: 1px;
+    background-color: shade(@unity7_dark_bg_color, 0.8);
+    box-shadow: 0 1px shade(@unity7_dark_bg_color, 1.18);
+}
+
+/* ---- Tooltips: Ambiance 16.04 ".tooltip" ---- */
+tooltip,
+.tooltip,
+tooltip.background {
+    background-color: transparent;
+    background-image: radial-gradient(ellipse at top,
+                                      alpha(mix(@unity7_tooltip_bg_color, #ffffff, 0.2), 0.86),
+                                      alpha(@unity7_tooltip_bg_color, 0.86) 80%);
+    border: 1px solid alpha(#ffffff, 0.2);
+    border-radius: 5px;
+    color: @unity7_tooltip_fg_color;
+    text-shadow: none;
+}
+
+tooltip label {
+    color: @unity7_tooltip_fg_color;
+}
