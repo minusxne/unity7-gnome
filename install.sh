@@ -15,7 +15,7 @@ shopt -s nullglob
 REPO=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 DATA=${XDG_DATA_HOME:-$HOME/.local/share}
 CONFIG=${XDG_CONFIG_HOME:-$HOME/.config}
-STATE=$DATA/unity7-look                  # same place the first install used, so undo keeps working
+STATE=$DATA/unity7-look                  # backups, manifest and undo.sh live here
 KEYS=$STATE/backup/keys.tsv              # dconf path <TAB> value before install (empty = was unset)
 MOVED=$STATE/backup/moved.txt            # your own files that were moved into backup/files
 ADDED_EXT=$STATE/backup/added-extensions.txt

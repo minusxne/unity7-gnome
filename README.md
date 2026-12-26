@@ -91,7 +91,7 @@ Ambiance's orange `#f07746` accent.
 | `~/.local/share/icons/DMZ-White` | the 16.04 cursor |
 | `~/.config/gtk-4.0/gtk.css` | 16.04 title bars and buttons for GTK 4 / libadwaita apps |
 | `~/.local/share/gnome-shell/extensions/unity7-look@local` | the Unity panel + launcher art extension |
-| `~/.local/share/backgrounds/unity7-look` | the wallpaper |
+| `~/.local/share/backgrounds/unity7-look` | the wallpaper (Ubuntu 16.10's default) |
 
 Settings changed are listed in [`settings/look.tsv`](settings/look.tsv): GTK/icon/cursor theme,
 accent, 12-hour clock, button layout and Dash to Dock's look.
@@ -117,22 +117,32 @@ settings/look.tsv              every dconf key the installer sets
 assets/                        themes, icons, extension, gtk.css template, wallpaper
 tools/                         how the derived art was made (make_accent.py, render_panel.py),
                                the original package URLS + SHA256SUMS, and screenshots/take.sh
-LICENSES/                      copyright files of the Ubuntu packages the artwork comes from
+LICENSE                        GPL-3, for this project's own code
+LICENSES/                      copyright files of the Ubuntu packages the artwork comes from,
+                               and the licence texts they refer to
 ```
 
 `tools/screenshots/take.sh` remakes every picture in this README. It runs two hidden
 `gnome-shell --headless` sessions with throwaway home folders (stock and installed), so it never
 touches your own desktop.
 
-## Credits
+## Credits and licence
 
-The artwork is Canonical's and Novell's, taken unmodified from the Ubuntu 16.04 packages listed
-in `tools/URLS` (checksums in `tools/SHA256SUMS`):
+This project's own code (the scripts, the extension and the theme CSS) is licensed under the
+[GPL-3](LICENSE), except `accent.css`, which is generated from GTK 3's Adwaita-dark theme and stays
+under GTK's LGPL-2.1-or-later. The extension's launcher drawing follows Unity 7's own source code
+(GPL-3, Canonical Ltd.).
 
-- `ubuntu-mono`, `light-themes` (Ambiance title bar buttons): CC-BY-SA 3.0, Canonical Ltd.
+The artwork is not covered by that: it keeps its original licences. The icons, cursor, launcher art
+and window buttons are unmodified files from the Ubuntu packages listed in `tools/URLS` (checksums
+in `tools/SHA256SUMS`). The panel background is rendered from Ambiance's CSS, and the wallpaper is
+re-saved as a JPEG.
+
+- `ubuntu-mono`, `light-themes` (Ambiance title bar buttons and panel): CC-BY-SA 3.0, Canonical Ltd.
 - `humanity-icon-theme`: GPL-2 (some icons CC-BY-SA / LGPL-3, see its copyright file)
 - `dmz-cursor-theme`: CC-BY-SA 3.0, Novell, Inc.
 - `libunity-core` launcher art: GPL-3, Canonical Ltd.
+- `ubuntu-wallpapers` (the Ubuntu 16.10 default wallpaper): CC-BY-SA 3.0, Ubuntu community contributors
 
 Ubuntu and the Circle of Friends logo are trademarks of Canonical Ltd. This is a personal theme
 project and is not affiliated with or endorsed by Canonical. Full copyright texts are in

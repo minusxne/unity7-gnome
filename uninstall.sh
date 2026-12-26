@@ -33,10 +33,6 @@ run() { if (( DRY )); then echo "   would run: $*"; else "$@"; fi; }
 [[ -d $STATE ]] || { echo "Nothing to undo: $STATE does not exist."; exit 0; }
 command -v dconf >/dev/null || { echo "uninstall.sh: the 'dconf' command is missing" >&2; exit 1; }
 
-if [[ -e ${XDG_STATE_HOME:-$HOME/.local/state}/session-look/gnome-gtk.css ]]; then
-    echo "Note: session-look has GNOME's gtk.css parked. Run 'session-look gnome' first, or it comes back."
-fi
-
 list_items() {
     local text=${1#@as } item
     text=${text#[}; text=${text%]}
@@ -97,7 +93,6 @@ if [[ -f $MANIFEST ]]; then
     done <"$MANIFEST"
     (( DRY )) || : >"$MANIFEST"
 fi
-run rm -f "$CONFIG/dconf/unity7test"
 [[ -d $DATA/backgrounds/unity7-look ]] && run rmdir --ignore-fail-on-non-empty "$DATA/backgrounds/unity7-look"
 
 if [[ -s $MOVED ]]; then
